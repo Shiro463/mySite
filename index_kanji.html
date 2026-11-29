@@ -616,6 +616,61 @@ font-size:14px;
 }
 
 
+/* 1日の回答目標 */
+#dailyGoalArea{
+  width:min(90%,200px);
+  margin:6px auto;
+  padding:8px 12px;
+  background:rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;
+  color:white;
+  font-size:11px;
+  font-weight:900;
+}
+#dailyGoalHeader,
+#dailyGoalFooter{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+#dailyGoalBar{
+  width:100%;
+  height:10px;
+  margin:6px 0;
+  overflow:hidden;
+  background:rgba(255,255,255,.2);
+  border-radius:999px;
+}
+#dailyGoalFill{
+  width:0%;
+  height:100%;
+  background:#22c55e;
+  border-radius:999px;
+  transition:width .3s ease;
+}
+#dailyGoalSetting{
+  margin-top:6px;
+  text-align:center;
+  font-size:10px;
+}
+#dailyGoalInput{
+  width:55px;
+  margin:0 4px;
+  padding:4px;
+  border-radius:6px;
+  border:none;
+  text-align:center;
+  font-weight:bold;
+}
+#dailyGoalPercent{
+  color:#86efac;
+}
+#dailyGoalRemaining{
+  color:#d1d5db;
+}
+
+
 </style>
 </head>
 
@@ -623,26 +678,11 @@ font-size:14px;
 
 <div id="game">
 
-    <!-- <div class="cloud" style="width:140px;height:56px;top:10%;left:-20%;animation-duration:34s"></div>
-    <div class="cloud" style="width:180px;height:70px;top:26%;left:-30%;animation-duration:48s"></div>
-    <div class="cloud" style="width:120px;height:50px;top:42%;left:-25%;animation-duration:40s"></div> -->
 
-    <div id="topHud"> ❤️ <span id="hp">3</span></div>
+    <!-- <div id="topHud"> ❤️ <span id="hp">3</span></div> -->
 
     <div id="status">READY</div>
-    <!-- <div id="enemy">👾</div> -->
 
-    <!-- <img id="enemy"
-    style="
-    position:absolute;
-    top:-90px;
-    left:50%;
-    transform:translateX(-50%);
-    width:96px;
-    height:96px;
-    object-fit:contain;
-    z-index:10;
-    "> -->
 
     <div id="centerTimer">5.00</div>
 
@@ -652,32 +692,17 @@ font-size:14px;
     <div id="questionInfo"></div>
     <div id="exp"></div>
 
-    <div id="hud">
+    <!-- <div id="hud">
     ⭐ CORRECT <span id="score">0</span><br>
     🏆 WR <span id="wr">0</span><br>
     📚 LEFT <span id="left">0</span>
     </div>
-    <div id="retrHUD"></div>
+    <div id="retrHUD"></div> -->
 
     
 
     <div id="controls">
-        <!-- <select id="dataset"></select>
-        <select id="memoryFilter">
-        <option value="0">全問題</option>
-        <option value="20">定着度20以上</option>
-        <option value="40">定着度40以上</option>
-        <option value="60">定着度60以上</option>
-        <option value="80">定着度80以上</option>
-        <option value="100">定着度100以上</option>
-        <option value="correct">最新状態が正解</option>
-        <option value="wrong">最新状態が不正解</option>
-        <option value="unseen">未出題</option>
-        <option value="old30">最終回答日1ヶ月前以前</option>
-        <option value="old14">最終回答日2週間前以前</option>
-        <option value="old7">最終回答日1週間前以前</option>
-        <option value="fav">お気に入りのみ</option>
-        </select> -->
+
 
 
     <div id="settingPanel">
@@ -733,7 +758,7 @@ font-size:14px;
 
         </div>
 
-        <div class="panelRow">
+        <!-- <div class="panelRow">
 
             安定性≥
             <input
@@ -748,10 +773,38 @@ font-size:14px;
             type="number"
             value="0">
 
-        </div>
+        </div> -->
+
+
 
         <div class="break"></div>
-    </div>
+
+        </div>
+          <div id="dailyGoalArea">
+          <div id="dailyGoalHeader">
+            <span id="dailyGoalProgress">0 / 20問</span>
+          </div>
+
+          <div id="dailyGoalBar">
+            <div id="dailyGoalFill"></div>
+          </div>
+<!-- 
+          <div id="dailyGoalFooter">
+            <span id="dailyGoalPercent">0%</span>
+            <span id="dailyGoalRemaining">あと20問</span>
+          </div> -->
+
+          <div id="dailyGoalSetting">
+            目標
+            <input
+              id="dailyGoalInput"
+              type="number"
+              min="1"
+              value="20"
+            >
+            問
+          </div>
+        </div>
 </div>
 
 <!-- 統計 -->
@@ -766,17 +819,6 @@ font-size:14px;
     <!-- スクロール本体 -->
     <div id="statsBody">
 
-      <!-- <div style="margin:12px 0;padding:12px;border:1px solid #ddd;border-radius:12px">
-        <b>学習データ削除</b><br><br>
-
-        <button class="ng" id="delCorrect">正解数だけ削除</button>
-        <button class="ng" id="delWrong">不正解数だけ削除</button>
-        <button class="ng" id="delMemory">定着度だけ削除</button>
-        <button class="ng" id="delDate">最終回答日だけ削除</button>
-        <button class="ng" id="delFav">お気に入り削除</button>
-        <button class="ng" id="delSkip">スルー解除</button>
-        <button class="ng" id="delAll">全項目削除</button>
-      </div> -->
 
       <div style="margin:12px 0;padding:12px;border:1px solid #ddd;border-radius:12px">
         <b>学習データ削除</b><br><br>
@@ -933,16 +975,6 @@ const DATASETS=[
 }
 ];
 
-// const ENEMIES=["👾","👹","🤖","👻","🐉","🦖","😈","💀","🛸","🔥","🧟","👽"];
-
-// const ENEMY_IMAGES = [
-
-// "https://imgur.com/5iRsBf1.png",
-// "https://imgur.com/kusuHsL.png",
-// "https://imgur.com/je95sRs.png",
-// "https://imgur.com/uOJ4p5G.png"
-
-// ];
 
 
 
@@ -963,36 +995,7 @@ let pendingYojiResult= null;
 // 現在読み込んでいる問題セットの番号
 let loadedDatasetIndex = -1;
 
-// /* 初期化 */
-// DATASETS.forEach((d,i)=>{
-//     const op=document.createElement("option");
-//     op.value=i;
-//     op.textContent=d.name;
-//     $("dataset").appendChild(op);
-// });
 
-// renderDatasetButtons();
-
-
-// document
-// .querySelectorAll(".filterBtn")
-// .forEach(btn=>{
-
-//   btn.onclick=()=>{
-
-//     document
-//     .querySelectorAll(".filterBtn")
-//     .forEach(x=>
-//       x.classList.remove("activeBtn")
-//     );
-
-//     btn.classList.add("activeBtn");
-
-//     currentFilter=
-//       btn.dataset.mode;
-//   };
-
-// });
 
 function initFilterButtons(){
 
@@ -1021,15 +1024,6 @@ function initFilterButtons(){
 function keyName(dataset,id){
     return "ms_"+dataset+"_"+id;
 }
-
-// function getStat(dataset,q){
-//     try{
-//     return JSON.parse(localStorage.getItem(keyName(dataset,q))||
-//     '{"correct":0,"wrong":0,"memory":0,"last":"","lastDate":""}');
-//     }catch(e){
-//     return {correct:0,wrong:0,memory:0,last:"",lastDate:""};
-//     }
-// }
 
 function getStat(dataset,q){
   try{
@@ -1096,17 +1090,11 @@ function fsrsReview(stat, rating){
       ? new Date(stat.lastReview)
       : now;
 
-  const elapsed =
-    Math.max(
-      1,
-      (now-last)/(1000*60*60*24)
-    );
+  const elapsed = Math.max(1, (now-last)/(1000*60*60*24));
 
-  let s =
-    stat.stability || 0;
+  let s = stat.stability || 0;
 
-  let d =
-    stat.difficulty || 5;
+  let d = stat.difficulty || 5;
 
   if(stat.reps===0){
 
@@ -1136,103 +1124,42 @@ function fsrsReview(stat, rating){
   }else{
 
     if(rating===1){
-
       stat.lapses++;
-
-      s=
-        Math.max(
-          0.5,
-          s*0.4
-        );
-
-      d=
-        Math.min(
-          10,
-          d+1
-        );
+      s = Math.max( 0.5, s*0.4);
+      d = Math.min( 10, d+1 );
 
     }else{
-
       let factor=1;
+      if(rating===2) factor=1.2;
+      if(rating===3) factor=2.0;
+      if(rating===4) factor=3.0;
 
-      if(rating===2)
-        factor=1.2;
-
-      if(rating===3)
-        factor=2.0;
-
-      if(rating===4)
-        factor=3.0;
-
-      s=
-        s*
-        (
-          1+
-          factor*
-          (
-            11-d
-          )/10
-        );
-
-      d=
-        Math.max(
-          1,
-          d-
-          (
-            rating-2
-          )*0.3
-        );
+      s = s * ( 1 + factor * ( 11-d )/10 );
+      d = Math.max( 1, d-( rating-2 )*0.3 );
     }
   }
 
-  let interval =
-    Math.round(s);
-
+  let interval = Math.round(s);
   stat.stability=s;
   stat.difficulty=d;
   stat.reps++;
+  stat.lastRevie = now.toISOString();
 
-  stat.lastReview=
-    now.toISOString();
-
-  const due=
-    new Date(now);
-
-  due.setDate(
-    due.getDate()
-    + interval
-  );
-
-  stat.due=
-    due.toISOString();
+  const due = new Date(now);
+  due.setDate( due.getDate() + interval );
+  stat.due = due.toISOString();
 
   return stat;
 };
 
 function calcRetrievability(stat){
-
   if(!stat.lastReview)
     return 0;
 
-  const elapsed =
-    (
-      Date.now()
-      -
-      new Date(
-        stat.lastReview
-      )
-    )/86400000;
+  const elapsed = ( Date.now() - new Date( stat.lastReview ))/86400000;
+  const S = Math.max( 0.1, stat.stability );
 
-  const S =
-    Math.max(
-      0.1,
-      stat.stability
-    );
-
-  return Math.pow(
-    1 + elapsed/(9*S),
-    -1
-  );
+  return Math.pow( 1 + elapsed/(9*S), -1 );
 };
 
 
@@ -1242,17 +1169,12 @@ function calcRetrievability(stat){
 
 
 function renderDatasetButtons(){
-
-  const area=
-    $("datasetArea");
-
+  const area = $("datasetArea");
   area.innerHTML="";
 
   DATASETS.forEach((d,i)=>{
-
     const b=
       document.createElement("button");
-
     b.className="datasetBtn";
 
     if(i===0){
@@ -1273,15 +1195,15 @@ function renderDatasetButtons(){
 
       currentDataset = i;
 
+      renderDailyGoal();
+
       // 前の問題セットのデータを破棄
       data = [];
       loadedDatasetIndex = -1;
 
       applyBackground();
       refreshWR();
-
     };
-
     area.appendChild(b);
   });
 }
@@ -1319,7 +1241,6 @@ function nl2br(str){
     .replace(/\n/g,"<br>");
 }
 
-
 function escapeHtml(str){
     return str
     .replaceAll("&","&amp;")
@@ -1331,7 +1252,6 @@ function escapeHtmlWithBr(str){
   return escapeHtml(String(str))
     .replace(/\r?\n/g, "<br>");
 }
-
 
 
 /* load */
@@ -1377,22 +1297,18 @@ async function loadSheet(){
               .replace(/\\n/g,"\n")
               .trim()
           : "";
-
         e="";
 
       }else{
-
         let qRaw="";
 
         if(ds.questionCreateMode==="fullAnswer"){
-
           /* C列 */
           qRaw=c[2]?.v!=null
             ? String(c[2].v).trim()
             : "";
 
         }else{
-
           /* B列 */
           qRaw=c[1]?.v!=null
             ? String(c[1].v).trim()
@@ -1409,33 +1325,16 @@ async function loadSheet(){
           raw.replace(/\\n/g,"\n");
 
         if(ds.questionCreateMode==="fullAnswer"){
-
           q=qRaw;
           a=normalized.trim();
           e="";
-
         }else{
-
-          const lines=
-            normalized.split("\n");
-
+          const lines = normalized.split("\n");
           q=qRaw;
-
-          a=(lines.shift()||"")
-            .trim();
-
-          e=lines
-            .join("\n")
-            .trim();
+          a=(lines.shift()||"").trim();
+          e=lines.join("\n").trim();
         }
       }
-
-      // let yomi = "";
-
-      // const match = a.match(/（([^）]+)）/);
-      // if(match){
-      //   yomi = match[1];
-      // }
 
       const firstYomi =
         c[8]?.v != null
@@ -1465,8 +1364,7 @@ async function loadSheet(){
 // 四字熟語用　選択肢生成
 function createYojiChoices(cur){
 
-  const frontBlank =
-    cur.q.trim().startsWith("____");
+  const frontBlank = cur.q.trim().startsWith("____");
 
   const correct =
     frontBlank
@@ -1503,9 +1401,7 @@ function createYojiChoices(cur){
 function renderChoices(cur){
 
   const area = $("choices");
-
   area.innerHTML = "";
-
   const ds = DATASETS[currentDataset];
 
   // 四字熟語かどうかを判定
@@ -1563,17 +1459,13 @@ function renderChoices(cur){
         .find(button => button.textContent === correct);
 
       if(pendingYojiResult){
-
         // 正解：押した選択肢に青い円
         btn.classList.add("markCorrect");
-
       }else{
-
         // 不正解：正解の選択肢に青い円
         if(correctButton){
           correctButton.classList.add("markCorrect");
         }
-
         // 押した選択肢に赤い×
         btn.classList.add("markWrong");
       }
@@ -1581,39 +1473,24 @@ function renderChoices(cur){
       // 答えを表示
       showAnswer();
     };
-
     area.appendChild(btn);
-
   });
-
 }
-
 
 /* queue */
 function buildQueue(){
 
-  const ds =
-    DATASETS[currentDataset];
+  const ds = DATASETS[currentDataset];
 
-  const stabilityLimit =
-    Number(
-      $("stabilityLimit").value || 0
-    );
+  const stabilityLimit = Number( $("stabilityLimit").value || 0 );
 
-  const oldDays =
-    Number(
-      $("oldDays").value || 0
-    );
+  const oldDays = Number( $("oldDays").value || 0 );
 
   const now = new Date();
 
   let target = data.filter(q=>{
 
-    const s =
-      getStat(
-        ds.name,
-        q.id
-      );
+    const s = getStat( ds.name, q.id );
 
     /* スルー期間中 */
     if(
@@ -1624,42 +1501,22 @@ function buildQueue(){
     };
 
     /* 安定性フィルタ */
-    if(
-      (s.stability || 0) < stabilityLimit
-    ){
+    if((s.stability || 0) < stabilityLimit){
       return false;
     };
 
     /* 日数フィルタ */
-    if(
-      oldDays > 0 && diffDays(s.lastDate) < oldDays
-    ){
+    if(oldDays > 0 && diffDays(s.lastDate) < oldDays){
       return false;
     };
 
-    /* FSRS期限 */
-    // const due =
-    //   s.due
-    //   ? new Date(s.due)
-    //   : null;
-
-    // if(
-    //   due &&
-    //   due > now
-    // ){
-    //   return false;
-    // };
-
-    const desiredRetention =
-      0.9;
+    const desiredRetention = 0.9;
 
     switch(currentFilter){
 
-      case "correct":
-        return s.last==="correct";
+      case "correct": return s.last==="correct";
 
-      case "wrong":
-        return s.last==="wrong";
+      case "wrong": return s.last==="wrong";
 
       case "unseen":
         return (
@@ -1676,46 +1533,36 @@ function buildQueue(){
   });
 
   shuffle(target);
-
   queue = target;
-
-  $("left").textContent =
-    queue.length;
+  $("left").textContent = queue.length;
 };
 
 
 function nextQuestion(){
-
   if(gameOver) return;
 
   clearInterval(intv);
 
   if(queue.length===0){
-
     $("status").textContent="🏆 CLEAR!";
     $("question").textContent="MISSION COMPLETE";
     $("answer").textContent="";
     $("exp").textContent="";
-
     updateWR();
-
     return;
   }
 
-  const ds =
-    DATASETS[currentDataset || 0];
+  const ds = DATASETS[currentDataset || 0];
 
   cur = queue.shift();
 
   // 漢字パーツ1・四字熟語1は改行を保持し、横方向に折り返さない
-  const preserveLines =
-    (ds.layoutMode === "kanji_parts1" || ds.layoutMode === "Yoji1");
+  const preserveLines = (ds.layoutMode === "kanji_parts1" || ds.layoutMode === "Yoji1");
   $("question").classList.toggle("preserveLines", preserveLines);
   $("answer").classList.toggle("preserveLines", preserveLines);
 
   // 漢字パーツ1のときだけ変更
   if(ds.layoutMode==="kanji_parts1"){
-
     $("exp").style.display="none";
 
     $("question").style.top="15%";
@@ -1729,7 +1576,6 @@ function nextQuestion(){
     $("answer").style.height="52%";
 
   }else if(ds.layoutMode==="Yoji1"){
-
     $("question").style.top="9%";
     $("question").style.left="20%";
     $("question").style.width="40%";
@@ -1740,14 +1586,12 @@ function nextQuestion(){
     $("answer").style.width="min(92vw,980px)";
     $("answer").style.height="8%";
 
-
     $("exp").style.top="50%";
     $("exp").style.left="50%";
     $("exp").style.width="min(92vw,980px)";
     $("exp").style.height="17%";
 
   }else if(ds.layoutMode==="divideHalfVertically"){
-
     $("exp").style.display="none";
 
     $("question").style.top="30%";
@@ -1761,7 +1605,6 @@ function nextQuestion(){
     $("answer").style.height="17%";
 
   }else if(ds.layoutMode==="Minhaya"){
-
     $("exp").style.display="none";
 
     $("question").style.top="30%";
@@ -1782,12 +1625,10 @@ function nextQuestion(){
     $("question").style.width="40%";
     $("question").style.height="20%";
 
-
     $("answer").style.top="30%";
     $("answer").style.left="50%";
     $("answer").style.width="min(92vw,980px)";
     $("answer").style.height="12%";
-
     
     $("exp").style.top="42%";
     $("exp").style.left="50%";
@@ -1796,11 +1637,7 @@ function nextQuestion(){
 
   }
 
-  const stat =
-    getStat(
-      ds.name,
-      cur.id
-    );
+  const stat = getStat( ds.name, cur.id );
 
   $("questionInfo").innerHTML = `
     安定性:${stat.stability.toFixed(1)}
@@ -1828,22 +1665,17 @@ function nextQuestion(){
   $("status").textContent = "";
 
   setJudgeButtonsEnabled(false);
-
   startTimer();
-
   requestAnimationFrame(() => {
     resizeAllTexts();
   });
-
   $("exp").scrollTop = 0;
 }
 
 
 /* show */
 function showAnswer(){
-
-    const ds=
-      DATASETS[currentDataset];
+    const ds = DATASETS[currentDataset];
 
     // 漢字パーツ1のときは解説非表示
     if(ds.layoutMode==="kanji_parts1" || ds.layoutMode==="divideHalfVertically" || ds.layoutMode==="Minhaya"){
@@ -1854,11 +1686,6 @@ function showAnswer(){
 
     clearInterval(intv);
     if(!cur||gameOver)return;
-
-    // // 四字熟語では「答え」ボタンを押した場合も選択肢を非表示
-    // if(ds.name.startsWith("四字熟語")){
-    //   $("choices").style.display="none";
-    // }
 
     $("answer").style.display="flex";
     const preserveLines =
@@ -1879,8 +1706,6 @@ function showAnswer(){
     resizeAllTexts();
     $("exp").scrollTop=0;
 
-
-
     document
     .querySelectorAll(".choiceBtn")
     .forEach(btn=>{
@@ -1892,25 +1717,19 @@ function showAnswer(){
 }
 
 function setJudgeButtonsEnabled(enabled){
-
   ["again","hard","good","easy","skip"]
     .forEach(id=>{
-
       const btn=$(id);
 
       if(!btn) return;
 
       btn.disabled=!enabled;
-
       btn.style.opacity=
         enabled
         ? "1"
         : "0.45";
-
     });
-
 }
-
 
 /* laser */
 function laser(){
@@ -1922,59 +1741,36 @@ function laser(){
 
 /* hit */
 function hit(ok){
-
     if(!cur||gameOver)return;
+
+    incrementDailyAnswer();
 
     const ds=DATASETS[currentDataset||0];
     let s=getStat(ds.name,cur.id);
 
     if(ok){
-
         laser();
-
         score++;
-
-        /* 初回正解か？ */
-        // const firstClear =
-        //   s.correct === 0 &&
-        //   s.wrong === 0;
-
         s.correct++;
-
         s = fsrsReview(
           s,
           remain > LIMIT_TIME*0.7
             ? 4     // Easy
             : 3     // Good
         );
-
         s.last="correct";
-
         $("status").textContent="正解！";
 
-
       }else{
-
-        hp--;                    /* ←これが抜けていた */
+        hp--;
         $("hp").textContent=hp;
-
         s.wrong++;
-
-        s = fsrsReview(
-          s,
-          1         // Again
-        );
-
-
+        s = fsrsReview( s, 1 );
         s.last="wrong";
-
         $("status").textContent="被弾!";
 
-
         if(hp<=0){
-
             gameOver=true;
-
             $("hp").textContent=0;
             $("question").textContent="GAME OVER";
             $("answer").textContent="";
@@ -1982,9 +1778,7 @@ function hit(ok){
             $("status").textContent="STARTで再挑戦";
 
             resizeAllTexts();
-            
             setStat(ds.name,cur.id,s);
-            
             updateWR();
             setJudgeButtonsEnabled(false);
 
@@ -1993,32 +1787,22 @@ function hit(ok){
     }
 
     s.lastDate=todayStr();
-
     setStat(ds.name,cur.id,s);
-
     $("score").textContent=score;
     $("hp").textContent=hp;
-
     s.skipUntil="";
     s.skipCount=0;
-
     setTimeout(nextQuestion,550);
-
     setJudgeButtonsEnabled(true);
 
 }
 
 
 function skipQuestion(){
-
   if(!cur || gameOver) return;
-
   const ds = DATASETS[currentDataset||0];
-
   let s = getStat(ds.name, cur.id);
-
   s.skipCount = (s.skipCount || 0) + 1;
-
   let days;
 
   switch(s.skipCount){
@@ -2038,38 +1822,28 @@ function skipQuestion(){
 
   const d = new Date();
   d.setDate(d.getDate() + days);
-
-
   s.skipUntil =
     d.getFullYear() + "-" +
     String(d.getMonth()+1).padStart(2,"0") + "-" +
     String(d.getDate()).padStart(2,"0");
-
   s.last = "skip";
   s.lastDate = todayStr();
 
   setStat(ds.name, cur.id, s);
-
   $("status").textContent = "スルー";
-
   setJudgeButtonsEnabled(true);
-
   setTimeout(nextQuestion,350);
 };
 
 
 
 function updateRetrStats(){
-
   const ds=DATASETS[currentDataset];
-
   const rBins=[0,0,0,0,0];
   const sBins=[0,0,0,0];
 
   data.forEach(q=>{
-
     const s=getStat(ds.name,q.id);
-
     const r=calcRetrievability(s);
 
     if(r<0.2) rBins[0]++;
@@ -2108,137 +1882,15 @@ function updateRetrStats(){
 }
 
 
-
 function getCurrentDataset(){
   return DATASETS[currentDataset || 0];
 };
 
-
-
-
-
-
-
 /* 統計 */
 function drawStats(){
-
     $("statsWrap").style.display="block";
-
     const ds=DATASETS[currentDataset||0];
-
-
-    // const cvs=$("chart");
-    // const ctx=cvs.getContext("2d");
-    // ctx.clearRect(0,0,cvs.width,cvs.height);
-
-    // const bins=[
-    //   0, // 未学習
-    //   0, // 0-20
-    //   0, // 20-40
-    //   0, // 40-60
-    //   0, // 60-80
-    //   0  // 80-100
-    // ];
-
-    // // const cols=["#22c55e","#ef4444","#3b82f6"];
-    
-    // data.forEach(x=>{
-
-    //   const s=
-    //     getStat(ds.name,x.id);
-
-    //   if(!s.lastReview){
-
-    //     bins[0]++;
-
-    //   }else{
-
-    //     const r=calcRetrievability(s);
-
-    //     if(r<0.2) bins[1]++;
-    //     else if(r<0.4) bins[2]++;
-    //     else if(r<0.6) bins[3]++;
-    //     else if(r<0.8) bins[4]++;
-    //     else bins[5]++;
-
-    //   }
-
-    // });
-
-    // const cols=[
-    //   "#9ca3af", //未学習
-    //   "#dc2626",
-    //   "#f97316",
-    //   "#eab308",
-    //   "#22c55e",
-    //   "#2563eb"
-    // ];
-
-    // const labels=[
-    //   "未学習",
-    //   "0-20%",
-    //   "20-40%",
-    //   "40-60%",
-    //   "60-80%",
-    //   "80-100%"
-    // ];
-
-    // labels.forEach((txt,i)=>{
-    //   ctx.fillStyle=cols[i];
-    //   ctx.fillRect(
-    //     240,
-    //     60+i*30,
-    //     18,
-    //     18
-    //   );
-    //   ctx.fillStyle="#111";
-    //   ctx.fillText(
-    //     txt+" "+bins[i]+"問",
-    //     270,
-    //     74+i*30
-    //   );
-    // });
-
-    // const total =
-    //   Math.max(
-    //     bins.reduce((a,b)=>a+b,0),
-    //     1
-    //   );
-
-    // let start=-Math.PI/2;
-
-    // bins.forEach((v,i)=>{
-
-    //   const ang=
-    //     v/total*Math.PI*2;
-
-    //   ctx.beginPath();
-
-    //   ctx.moveTo(120,120);
-
-    //   ctx.fillStyle=
-    //     cols[i];
-
-    //   ctx.arc(
-    //     120,
-    //     120,
-    //     90,
-    //     start,
-    //     start+ang
-    //   );
-
-    //   ctx.fill();
-
-    //   start+=ang;
-
-    // });
-
-
-    // ctx.fillStyle="#111";
-    // ctx.font="16px sans-serif";
-
     const mode=$("sortMode").value;
-
     const rows=[...data];
 
     rows.sort((a,b)=>{
@@ -2294,47 +1946,23 @@ function drawStats(){
     return 0;
     });
 
-
-
     $("list").innerHTML = rows.map(x=>{
 
-    const s=getStat(ds.name,x.id);
-
-    const dueText =
-      s.due
-      ? s.due.slice(0,10)
-      : "-";
-
+    const s = getStat(ds.name,x.id);
+    const dueText = s.due ? s.due.slice(0,10) : "-";
     let skipText = "なし";
 
     if(s.skipUntil){
-
         const today = todayStr();
 
         if(s.skipUntil >= today){
-
-            const limit =
-            new Date(s.skipUntil);
-
-            const now =
-            new Date();
-
-            const remainDays =
-            Math.ceil(
-                (limit-now)
-                /86400000
-            );
-
-            skipText =
-            `🕒 あと${remainDays}日`;
-
+            const limit = new Date(s.skipUntil);
+            const now = new Date();
+            const remainDays = Math.ceil( (limit-now)/86400000);
+            skipText = `🕒 あと${remainDays}日`;
         }else{
-
-            skipText =
-            "期限切れ";
-
+            skipText = "期限切れ";
         }
-
     }
 
     return `
@@ -2349,8 +1977,6 @@ function drawStats(){
       最終:${s.lastDate||"-"}
       スルー回数:${s.skipCount || 0}
       スルー:${skipText}
-
-
 
       <br><br>
 
@@ -2514,22 +2140,15 @@ function drawRetrievabilityChart(){
     "#2563eb"
   ];
 
-  const total = Math.max(
-    bins.reduce((a, b) => a + b, 0),
-    1
-  );
-
+  const total = Math.max( bins.reduce((a, b) => a + b, 0), 1 );
   let start = -Math.PI / 2;
 
   bins.forEach((v, i) => {
-
     const angle = v / total * Math.PI * 2;
 
     ctx.beginPath();
     ctx.moveTo(120, 120);
-
     ctx.fillStyle = cols[i];
-
     ctx.arc(
       120,
       120,
@@ -2537,46 +2156,103 @@ function drawRetrievabilityChart(){
       start,
       start + angle
     );
-
     ctx.fill();
-
     start += angle;
-
   });
 
   // 凡例と問題数
   labels.forEach((label, i) => {
-
     ctx.fillStyle = cols[i];
-
-    ctx.fillRect(
-      240,
-      45 + i * 35,
-      18,
-      18
-    );
-
+    ctx.fillRect( 240, 45 + i * 35, 18, 18 );
     ctx.fillStyle = "#111";
     ctx.font = "14px sans-serif";
-
-    ctx.fillText(
-      label + "  " + bins[i] + "問",
-      270,
-      60 + i * 35
-    );
-
+    ctx.fillText( label + "  " + bins[i] + "問", 270, 60 + i * 35 );
   });
+}
 
+/* 1日の目標回答数 */
+
+// 問題セットごとの目標保存キー
+function dailyGoalKey(dataset){
+  return "ms_daily_goal_" + dataset;
+}
+
+// 今日の回答数保存キー
+function dailyAnswerKey(dataset){
+  return "ms_daily_answer_" + dataset + "_" + todayStr();
+}
+
+// 目標数取得
+function getDailyGoal(dataset){
+  return Number(
+    localStorage.getItem(dailyGoalKey(dataset)) || 20
+  );
+}
+
+// 今日の回答数取得
+function getDailyAnswerCount(dataset){
+  return Number(
+    localStorage.getItem(dailyAnswerKey(dataset)) || 0
+  );
+}
+
+// 今日の回答数を1増やす
+function incrementDailyAnswer(){
+  const ds = DATASETS[currentDataset];
+  const key = dailyAnswerKey(ds.id);
+
+  const count =
+    Number(localStorage.getItem(key) || 0) + 1;
+
+  localStorage.setItem(key, count);
+
+  renderDailyGoal();
+}
+
+// 進捗表示
+function renderDailyGoal(){
+
+  const ds = DATASETS[currentDataset];
+  const goal = getDailyGoal(ds.id);
+  const count = getDailyAnswerCount(ds.id);
+
+  const percent =
+    goal > 0
+      ? Math.min(100, count / goal * 100)
+      : 0;
+
+  const remaining = Math.max(0, goal - count);
+
+  $("dailyGoalProgress").textContent =
+    `${count} / ${goal}問`;
+
+  $("dailyGoalFill").style.width =
+    percent + "%";
+
+  $("dailyGoalPercent").textContent =
+    Math.floor(percent) + "%";
+
+  $("dailyGoalRemaining").textContent =
+    remaining > 0
+      ? `あと${remaining}問`
+      : "🎉 目標達成！";
+
+  $("dailyGoalInput").value = goal;
+
+  // 目標達成後は色を変更
+  $("dailyGoalFill").style.background =
+    count >= goal
+      ? "#facc15"
+      : "#22c55e";
 }
 
 
+
+
+
 function saveRetrSnapshot(){
-
-  const ds=
-    getCurrentDataset();
-
-  const key=
-    `retr_snapshot_${ds.id}_${todayStr()}`;
+  const ds = getCurrentDataset();
+  const key = `retr_snapshot_${ds.id}_${todayStr()}`;
 
   if(localStorage.getItem(key))
     return;
@@ -2584,89 +2260,60 @@ function saveRetrSnapshot(){
   const bins=[0,0,0,0,0];
 
   data.forEach(q=>{
-
-    const s=
-      getStat(
-        ds.name,
-        q.id
-      );
-
-    const r=
-      calcRetrievability(s);
+    const s = getStat( ds.name, q.id );
+    const r = calcRetrievability(s);
 
     if(r<0.2) bins[0]++;
     else if(r<0.4) bins[1]++;
     else if(r<0.6) bins[2]++;
     else if(r<0.8) bins[3]++;
     else bins[4]++;
-
   });
 
-  localStorage.setItem(
-    key,
-    JSON.stringify(bins)
-  );
+  localStorage.setItem( key, JSON.stringify(bins) );
 
 };
 
 
 function toggleFav(id){
-
-  const ds=
-    DATASETS[
-      currentDataset||0
-    ];
-
-  let s=
-    getStat(ds.name,id);
+  const ds = DATASETS[ currentDataset||0 ];
+  let s = getStat(ds.name,id);
 
   s.fav=!s.fav;
 
   setStat(ds.name,id,s);
-
   drawStats();
 }
-
-
-
 
 /* event */
 $("start").onclick=async()=>{
     try{
-    clearInterval(intv);
+      clearInterval(intv);
 
-    gameOver=false;
-    score=0;
-    hp=3;
+      gameOver=false;
+      score=0;
+      hp=3;
 
+      $("score").textContent=0;
+      $("hp").textContent=3;
+      $("status").textContent="LOADING...";
 
-
-    $("score").textContent=0;
-    $("hp").textContent=3;
-    $("status").textContent="LOADING...";
-    // $("enemy").style.display="block";
-
-    applyBackground();   /* ←追加 */
-
-
-    refreshWR();   // ←追加
-
-    await loadSheet();
-    saveDailyRangeSnapshot();
-
-    buildQueue();
-    updateRetrStats();
-    nextQuestion();
+      applyBackground();
+      refreshWR();
+      await loadSheet();
+      saveDailyRangeSnapshot();
+      buildQueue();
+      updateRetrStats();
+      nextQuestion();
 
     }catch(e){
-    $("status").textContent="読込失敗";
-    console.error(e);
+      $("status").textContent="読込失敗";
+      console.error(e);
     }
 };
 
 
 function reviewFSRS(rating){
-
   const ds=
     DATASETS[currentDataset];
 
@@ -2682,98 +2329,15 @@ function reviewFSRS(rating){
     s.correct++;
   }
 
-  s=
-    fsrsReview(
-      s,
-      rating
-    );
-
-  s.retrievability=
-    calcRetrievability(s);
-
-  s.lastDate=
-    todayStr();
-
-  setStat(
-    ds.name,
-    cur.id,
-    s
-  );
-
+  s = fsrsReview( s, rating );
+  s.retrievability = calcRetrievability(s);
+  s.lastDate = todayStr();
+  setStat( ds.name, cur.id, s );
   updateRetrStats();
-
   saveDailyRangeSnapshot();
-
-  setTimeout(
-    nextQuestion,
-    500
-  );
-
-
-  
+  setTimeout( nextQuestion, 500 );
 };
 
-// function saveDailyStability(){
-
-//   const ds=
-//     getCurrentDataset();
-
-//   let total=0;
-//   let count=0;
-
-//   data.forEach(q=>{
-
-//     const s=
-//       getStat(ds.name,q.id);
-
-//     total+=s.stability||0;
-
-//     count++;
-
-//   });
-
-//   const avg=
-//     count
-//     ? total/count
-//     : 0;
-
-//   localStorage.setItem(
-//     `daily_stability_${ds.id}_${todayStr()}`,
-//     avg
-//   );
-
-  
-
-// };
-
-
-// function saveDailyRetrievability(){
-
-//   const ds = getCurrentDataset();
-
-//   let total = 0;
-//   let count = 0;
-
-//   data.forEach(q=>{
-
-//     const s = getStat(ds.name,q.id);
-
-//     total += calcRetrievability(s);
-
-//     count++;
-
-//   });
-
-//   const avg = count
-//     ? total / count
-//     : 0;
-
-//   localStorage.setItem(
-//     `daily_retrievability_${ds.id}_${todayStr()}`,
-//     avg
-//   );
-
-// }
 
 /* 日別レンジ別問題数を保存 */
 function saveDailyRangeSnapshot(){
@@ -2952,10 +2516,7 @@ function drawDailyRangeChart(
   const W = 630;
   const H = 200;
 
-  const maxValue = Math.max(
-    1,
-    ...rows.flatMap(r => r.values)
-  );
+  const maxValue = Math.max( 1, rows.flatMap(r => r.values) );
 
   const step = Math.max(1, Math.ceil(maxValue / 5));
   const maxY = step * 5;
@@ -3056,43 +2617,29 @@ function drawDailyRangeChart(
 };
 
 function drawDailyStabilityChart(){
-
-  const cvs=
-    $("stabilityDailyChart");
-
-  const ctx=
-    cvs.getContext("2d");
-
+  const cvs= $("stabilityDailyChart");
+  const ctx= cvs.getContext("2d");
   ctx.clearRect(
     0,0,
     cvs.width,
     cvs.height
   );
 
-  const ds=
-    getCurrentDataset();
+  const ds = getCurrentDataset();
 
-  const prefix=
-    `daily_stability_${ds.id}_`;
+  const prefix = `daily_stability_${ds.id}_`;
 
-  const keys=
+  const keys =
     Object.keys(localStorage)
       .filter(k=>
         k.startsWith(prefix)
       )
       .sort();
 
-  const rows=
+  const rows =
     keys.map(k=>({
-
-      date:
-        k.replace(prefix,""),
-
-      value:
-        Number(
-          localStorage.getItem(k)
-        )
-
+      date: k.replace(prefix,""),
+      value: Number( localStorage.getItem(k) )
     }));
 
   if(rows.length===0)
@@ -3114,11 +2661,7 @@ function drawDailyStabilityChart(){
     return;
   }
 
-  const max=
-    Math.max(
-      ...rows.map(x=>x.value),
-      1
-    );
+  const max = Math.max( rows.map(x=>x.value), 1 );
 
   const W=760;
   const H=220;
@@ -3130,20 +2673,9 @@ function drawDailyStabilityChart(){
 
   rows.forEach((r,i)=>{
 
-    const x=
-      sx+
-      i*
-      (
-        W/
-        Math.max(
-          rows.length-1,
-          1
-        )
-      );
+    const x = sx + i * ( W / Math.max( rows.length-1, 1 ) );
 
-    const y=
-      sy-
-      (r.value/max)*H;
+    const y = sy - ( r.value / max ) * H;
 
     if(i===0)
       ctx.moveTo(x,y);
@@ -3266,21 +2798,11 @@ function drawDailyRetrievabilityChart(){
   ctx.fillStyle="#111";
 
   rows.forEach((r,i)=>{
-
-    const x =
-      sx+i*(W/Math.max(rows.length-1,1));
-
-    ctx.fillText(
-      r.date.slice(5),
-      x-18,
-      282
-    );
-
+    const x = sx+i*(W/Math.max(rows.length-1,1));
+    ctx.fillText( r.date.slice(5), x-18, 282 );
   });
 
 }
-
-
 
 $("again").onclick=
  ()=>reviewFSRS(1);
@@ -3294,11 +2816,30 @@ $("good").onclick=
 $("easy").onclick=
  ()=>reviewFSRS(4);
 
-
-
 $("show").onclick=showAnswer;
 
 $("skip").onclick=skipQuestion;
+
+$("dailyGoalInput").addEventListener("change",()=>{
+  const ds = DATASETS[currentDataset];
+  let goal = Number($("dailyGoalInput").value);
+
+  if(!Number.isFinite(goal) || goal < 1){
+    goal = 1;
+  }
+
+  goal = Math.floor(goal);
+  localStorage.setItem(
+    dailyGoalKey(ds.id),
+    goal
+  );
+  renderDailyGoal();
+});
+
+
+
+
+
 
 $("statsBtn").onclick = async () => {
 
@@ -3312,30 +2853,20 @@ $("statsBtn").onclick = async () => {
     $("status").textContent = "統計読込中...";
 
     try{
-
       await loadSheet();
-
     }catch(e){
-
       $("status").textContent = "統計読込失敗";
       console.error(e);
       return;
-
     }
-
   }
 
-  // 現在の問題セットの日別データを保存
   saveDailyRangeSnapshot();
-
-  // 統計を描画
   drawStats();
 
 };
 
-$("closeStats").onclick=()=>{
-$("statsWrap").style.display="none";
-};
+$("closeStats").onclick=()=>{$("statsWrap").style.display="none";};
 
 $("sortMode").onchange=drawStats;
 
@@ -3357,9 +2888,11 @@ function eachStatUpdate(callback){
 
 
 
+
+
+
 /* FSRS学習データ削除 */
 $("delMemory").onclick=()=>{
-
   if(!confirm("FSRS学習データを全問題分リセットしますか？")) return;
 
   eachStatUpdate(s=>{
@@ -3374,7 +2907,6 @@ $("delMemory").onclick=()=>{
 
 /* 最終回答日削除 */
 $("delDate").onclick=()=>{
-
   if(!confirm("最終回答日を全問題分削除しますか？")) return;
 
   eachStatUpdate(s=>{
@@ -3383,10 +2915,7 @@ $("delDate").onclick=()=>{
 };
 
 
-
-
 $("delFav").onclick=()=>{
-
   if(!confirm("お気に入りを全解除しますか？"))
     return;
 
@@ -3397,17 +2926,13 @@ $("delFav").onclick=()=>{
 
 
 $("delSkip").onclick=()=>{
-
   if(!confirm("全問題のスルー状態を解除しますか？"))
     return;
 
   eachStatUpdate(s=>{
-
     s.skipUntil="";
     s.skipCount=0;
-
   });
-
 };
 
 
@@ -3423,11 +2948,9 @@ $("delAll").onclick = () => {
 
   // 問題ごとの学習データを削除
   data.forEach(x => {
-
     localStorage.removeItem(
       keyName(ds.name, x.id)
     );
-
   });
 
   // 現在の問題セットに関係する日別データを削除
@@ -3440,13 +2963,9 @@ $("delAll").onclick = () => {
   ];
 
   Object.keys(localStorage).forEach(key => {
-
     if(prefixes.some(prefix => key.startsWith(prefix))){
-
       localStorage.removeItem(key);
-
     }
-
   });
 
   // 統計を再描画
@@ -3454,40 +2973,20 @@ $("delAll").onclick = () => {
 
 };
 
-
-
-
-
-
-
-
-
 let remain=5;
 let timerStart=0;
 
 function startTimer(){
-
-
   const ds = DATASETS[currentDataset || 0];
   LIMIT_TIME = ds.time || 5;
-
   remain = LIMIT_TIME;
   timerStart = Date.now();
 
-  $("centerTimer").textContent =
-    remain.toFixed(2);
-
-  // fitText($("centerTimer"),92,26);
+  $("centerTimer").textContent = remain.toFixed(2);
 
   clearInterval(intv);
 
-  // remain = 5;
-  // timerStart = Date.now();
-
-  // $("centerTimer").textContent = "5.00";
-
   intv = setInterval(()=>{
-
     const diff = (Date.now() - timerStart) / 1000;
     remain = Math.max(0, LIMIT_TIME - diff);
 
@@ -3517,9 +3016,7 @@ function fitText(el,maxSize=60,minSize=8){
       el.scrollHeight > el.clientHeight;
 
     if(!over) break;
-
     size--;
-
     el.style.fontSize = size + "px";
   }
 }
@@ -3552,29 +3049,23 @@ function resizeAllTexts(){
 
 
 window.addEventListener("resize",()=>{
-
   resizeAllTexts();
-
 });
 
 
 function applyBackground(){
-
   const ds = DATASETS[currentDataset || 0];
 
   if(!ds.bg) return;
-
   $("game").style.background =
     `linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.45)),
      url("${ds.bg}")`;
-
   $("game").style.backgroundSize="cover";
   $("game").style.backgroundPosition="center";
 }
 
 
 function getWR(){
-
   const ds = DATASETS[currentDataset || 0];
   const key = "ms_wr_" + ds.name;
 
@@ -3586,69 +3077,34 @@ function refreshWR(){
 }
 
 function updateWR(){
-
   const ds = DATASETS[currentDataset || 0];
   const key = "ms_wr_" + ds.name;
-
   const prev = Number(localStorage.getItem(key) || 0);
 
   if(score > prev){
     localStorage.setItem(key, score);
-    refreshWR();  // ←ここ重要（即反映）
+    refreshWR();
   }
-
   return Math.max(score, prev);
 }
 
-
-// $("dataset").addEventListener("change",()=>{
-//   applyBackground();
-//   refreshWR();
-
-//   data = [];
-
-//   if($("statsWrap").style.display === "block"){
-//     $("statsWrap").style.display = "none";
-//   }
-// });
-
-
-
 function showAllButtons(){
-
   document
     .querySelectorAll("button")
     .forEach(btn=>{
       btn.style.visibility="visible";
     });
-
 }
 
-
-
-
 window.addEventListener("load",()=>{
-
   renderDatasetButtons();
-
-
   applyBackground();
-
-  
-
   refreshWR();
-
   setJudgeButtonsEnabled(false);
-
-  
-  initFilterButtons()
-
-
+  initFilterButtons();
+  renderDailyGoal();
   showAllButtons();
-
 });
-
-
 
 </script>
 </body>
