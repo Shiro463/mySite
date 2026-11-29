@@ -3065,28 +3065,28 @@ function applyBackground(){
 }
 
 
-function getWR(){
-  const ds = DATASETS[currentDataset || 0];
-  const key = "ms_wr_" + ds.name;
+// function getWR(){
+//   const ds = DATASETS[currentDataset || 0];
+//   const key = "ms_wr_" + ds.name;
 
-  return Number(localStorage.getItem(key) || 0);
-}
+//   return Number(localStorage.getItem(key) || 0);
+// }
 
-function refreshWR(){
-  $("wr").textContent = getWR();
-}
+// function refreshWR(){
+//   $("wr").textContent = getWR();
+// }
 
-function updateWR(){
-  const ds = DATASETS[currentDataset || 0];
-  const key = "ms_wr_" + ds.name;
-  const prev = Number(localStorage.getItem(key) || 0);
+// function updateWR(){
+//   const ds = DATASETS[currentDataset || 0];
+//   const key = "ms_wr_" + ds.name;
+//   const prev = Number(localStorage.getItem(key) || 0);
 
-  if(score > prev){
-    localStorage.setItem(key, score);
-    refreshWR();
-  }
-  return Math.max(score, prev);
-}
+//   if(score > prev){
+//     localStorage.setItem(key, score);
+//     refreshWR();
+//   }
+//   return Math.max(score, prev);
+// }
 
 function showAllButtons(){
   document
@@ -3099,7 +3099,7 @@ function showAllButtons(){
 window.addEventListener("load",()=>{
   renderDatasetButtons();
   applyBackground();
-  refreshWR();
+  // refreshWR();
   setJudgeButtonsEnabled(false);
   initFilterButtons();
   renderDailyGoal();
