@@ -2210,6 +2210,7 @@ function incrementDailyAnswer(){
 }
 
 // 進捗表示
+// 進捗表示
 function renderDailyGoal(){
 
   const ds = DATASETS[currentDataset];
@@ -2229,13 +2230,20 @@ function renderDailyGoal(){
   $("dailyGoalFill").style.width =
     percent + "%";
 
-  $("dailyGoalPercent").textContent =
-    Math.floor(percent) + "%";
+  // 以下2項目はHTMLに存在する場合だけ更新
+  const percentElement = $("dailyGoalPercent");
+  if(percentElement){
+    percentElement.textContent =
+      Math.floor(percent) + "%";
+  }
 
-  $("dailyGoalRemaining").textContent =
-    remaining > 0
-      ? `あと${remaining}問`
-      : "🎉 目標達成！";
+  const remainingElement = $("dailyGoalRemaining");
+  if(remainingElement){
+    remainingElement.textContent =
+      remaining > 0
+        ? `あと${remaining}問`
+        : "🎉 目標達成！";
+  }
 
   $("dailyGoalInput").value = goal;
 
