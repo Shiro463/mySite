@@ -635,6 +635,7 @@ font-size:14px;
   color:white;
   font-size:6px;
   font-weight:900;
+  visibility:hidden; /* 初期化完了まで非表示 */
 }
 #dailyGoalHeader,
 #dailyGoalFooter{
@@ -1742,8 +1743,6 @@ function laser(){
 function hit(ok){
     if(!cur||gameOver)return;
 
-    incrementDailyAnswer();
-
     const ds=DATASETS[currentDataset||0];
     let s=getStat(ds.name,cur.id);
 
@@ -2209,10 +2208,10 @@ function incrementDailyAnswer(){
 }
 
 // 進捗表示
-// 進捗表示
 function renderDailyGoal(){
 
   const ds = DATASETS[currentDataset];
+
   const goal = getDailyGoal(ds.id);
   const count = getDailyAnswerCount(ds.id);
 
@@ -2231,12 +2230,14 @@ function renderDailyGoal(){
 
   // 以下2項目はHTMLに存在する場合だけ更新
   const percentElement = $("dailyGoalPercent");
+
   if(percentElement){
     percentElement.textContent =
       Math.floor(percent) + "%";
   }
 
   const remainingElement = $("dailyGoalRemaining");
+
   if(remainingElement){
     remainingElement.textContent =
       remaining > 0
@@ -2251,6 +2252,9 @@ function renderDailyGoal(){
     count >= goal
       ? "#facc15"
       : "#22c55e";
+
+  // 表示内容の更新が完了してから表示
+  $("dailyGoalArea").style.visibility = "visible";
 }
 
 
@@ -2321,29 +2325,37 @@ $("start").onclick=async()=>{
 
 
 function reviewFSRS(rating){
-  const ds=
-    DATASETS[currentDataset];
 
-  let s=
-    getStat(
-      ds.name,
-      cur.id
-    );
+  if(!cur || gameOver) return;
 
-  if(rating===1){
+  const ds = DATASETS[currentDataset];
+
+  let s = getStat(
+    ds.name,
+    cur.id
+  );
+
+  if(rating === 1){
     s.wrong++;
   }else{
     s.correct++;
   }
 
-  s = fsrsReview( s, rating );
+  s = fsrsReview(s, rating);
+
   s.retrievability = calcRetrievability(s);
   s.lastDate = todayStr();
-  setStat( ds.name, cur.id, s );
+
+  setStat(ds.name, cur.id, s);
+
+  // ★ 今日の回答数を1増やす
+  incrementDailyAnswer();
+
   updateRetrStats();
   saveDailyRangeSnapshot();
-  setTimeout( nextQuestion, 500 );
-};
+
+  setTimeout(nextQuestion, 500);
+}
 
 
 /* 日別レンジ別問題数を保存 */
