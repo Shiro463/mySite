@@ -617,15 +617,23 @@ font-size:14px;
 
 
 /* 1日の回答目標 */
+/* 1日の回答目標：右上に固定 */
 #dailyGoalArea{
-  width:min(90%,200px);
-  margin:6px auto;
-  padding:8px 12px;
-  background:rgba(0,0,0,.45);
-  border:1px solid rgba(255,255,255,.2);
+  position:absolute;
+  top:8px;
+  right:8px;
+  z-index:35;
+
+  width:min(24vw, 200px);
+  margin:0;
+  padding:2px 2px;
+
+  background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.25);
   border-radius:12px;
+
   color:white;
-  font-size:11px;
+  font-size:6px;
   font-weight:900;
 }
 #dailyGoalHeader,
@@ -636,8 +644,8 @@ font-size:14px;
 }
 #dailyGoalBar{
   width:100%;
-  height:10px;
-  margin:6px 0;
+  height:5px;
+  margin:0px 0;
   overflow:hidden;
   background:rgba(255,255,255,.2);
   border-radius:999px;
@@ -652,16 +660,17 @@ font-size:14px;
 #dailyGoalSetting{
   margin-top:6px;
   text-align:center;
-  font-size:10px;
+  font-size:6px;
 }
 #dailyGoalInput{
-  width:55px;
+  width:30px;
   margin:0 4px;
   padding:4px;
   border-radius:6px;
   border:none;
   text-align:center;
   font-weight:bold;
+  font-size:6px;
 }
 #dailyGoalPercent{
   color:#86efac;
@@ -985,8 +994,8 @@ let queue=[];
 let cur=null;
 let timer=5;
 let intv=null;
-let score=0;
-let hp=3;
+// let score=0;
+// let hp=3;
 let gameOver=false;
 let LIMIT_TIME = 5;
 let currentDataset=0;
@@ -1202,7 +1211,7 @@ function renderDatasetButtons(){
       loadedDatasetIndex = -1;
 
       applyBackground();
-      refreshWR();
+      // refreshWR();
     };
     area.appendChild(b);
   });
@@ -1481,15 +1490,11 @@ function renderChoices(cur){
 function buildQueue(){
 
   const ds = DATASETS[currentDataset];
-
-  const stabilityLimit = Number( $("stabilityLimit").value || 0 );
-
-  const oldDays = Number( $("oldDays").value || 0 );
-
+  // const stabilityLimit = Number( $("stabilityLimit").value || 0 );
+  // const oldDays = Number( $("oldDays").value || 0 );
   const now = new Date();
 
   let target = data.filter(q=>{
-
     const s = getStat( ds.name, q.id );
 
     /* スルー期間中 */
@@ -1500,41 +1505,35 @@ function buildQueue(){
       return false;
     };
 
-    /* 安定性フィルタ */
-    if((s.stability || 0) < stabilityLimit){
-      return false;
-    };
+    // /* 安定性フィルタ */
+    // if((s.stability || 0) < stabilityLimit){
+    //   return false;
+    // };
 
-    /* 日数フィルタ */
-    if(oldDays > 0 && diffDays(s.lastDate) < oldDays){
-      return false;
-    };
+    // /* 日数フィルタ */
+    // if(oldDays > 0 && diffDays(s.lastDate) < oldDays){
+    //   return false;
+    // };
 
     const desiredRetention = 0.9;
 
     switch(currentFilter){
-
       case "correct": return s.last==="correct";
-
       case "wrong": return s.last==="wrong";
-
       case "unseen":
         return (
           s.correct===0 &&
           s.wrong===0
         );
-
       case "fav":
         return s.fav===true;
     }
-
     return true;
-
   });
 
   shuffle(target);
   queue = target;
-  $("left").textContent = queue.length;
+  // $("left").textContent = queue.length;
 };
 
 
@@ -1548,7 +1547,7 @@ function nextQuestion(){
     $("question").textContent="MISSION COMPLETE";
     $("answer").textContent="";
     $("exp").textContent="";
-    updateWR();
+    // updateWR();
     return;
   }
 
@@ -1646,8 +1645,8 @@ function nextQuestion(){
   `;
   $("questionInfo").style.display = "inline-block";
 
-  $("left").textContent =
-    queue.length + 1;
+  // $("left").textContent =
+  //   queue.length + 1;
 
   $("question").innerHTML =
     preserveLines ? escapeHtml(cur.q) : nl2br(cur.q);
@@ -1750,7 +1749,7 @@ function hit(ok){
 
     if(ok){
         laser();
-        score++;
+        // score++;
         s.correct++;
         s = fsrsReview(
           s,
@@ -1762,34 +1761,34 @@ function hit(ok){
         $("status").textContent="正解！";
 
       }else{
-        hp--;
-        $("hp").textContent=hp;
+        // hp--;
+        // $("hp").textContent=hp;
         s.wrong++;
         s = fsrsReview( s, 1 );
         s.last="wrong";
         $("status").textContent="被弾!";
 
-        if(hp<=0){
-            gameOver=true;
-            $("hp").textContent=0;
-            $("question").textContent="GAME OVER";
-            $("answer").textContent="";
-            $("exp").textContent="";
-            $("status").textContent="STARTで再挑戦";
+        // if(hp<=0){
+        //     gameOver=true;
+        //     $("hp").textContent=0;
+        //     $("question").textContent="GAME OVER";
+        //     $("answer").textContent="";
+        //     $("exp").textContent="";
+        //     $("status").textContent="STARTで再挑戦";
 
-            resizeAllTexts();
-            setStat(ds.name,cur.id,s);
-            updateWR();
-            setJudgeButtonsEnabled(false);
+        //     resizeAllTexts();
+        //     setStat(ds.name,cur.id,s);
+        //     updateWR();
+        //     setJudgeButtonsEnabled(false);
 
-            return;
-        }
+        //     return;
+        // }
     }
 
     s.lastDate=todayStr();
     setStat(ds.name,cur.id,s);
-    $("score").textContent=score;
-    $("hp").textContent=hp;
+    // $("score").textContent=score;
+    // $("hp").textContent=hp;
     s.skipUntil="";
     s.skipCount=0;
     setTimeout(nextQuestion,550);
@@ -1865,20 +1864,20 @@ function updateRetrStats(){
 
   });
 
-  $("retrHUD").innerHTML=`
-  <b>想起率</b><br>
-  0-20%:${rBins[0]}<br>
-  20-40%:${rBins[1]}<br>
-  40-60%:${rBins[2]}<br>
-  60-80%:${rBins[3]}<br>
-  80-100%:${rBins[4]}<br>
-  <br>
-  <b>安定性</b><br>
-  0日:${sBins[0]}<br>
-  0.1-5日:${sBins[1]}<br>
-  5-10日:${sBins[2]}<br>
-  10日以上:${sBins[3]}
-  `;
+  // $("retrHUD").innerHTML=`
+  // <b>想起率</b><br>
+  // 0-20%:${rBins[0]}<br>
+  // 20-40%:${rBins[1]}<br>
+  // 40-60%:${rBins[2]}<br>
+  // 60-80%:${rBins[3]}<br>
+  // 80-100%:${rBins[4]}<br>
+  // <br>
+  // <b>安定性</b><br>
+  // 0日:${sBins[0]}<br>
+  // 0.1-5日:${sBins[1]}<br>
+  // 5-10日:${sBins[2]}<br>
+  // 10日以上:${sBins[3]}
+  // `;
 }
 
 
@@ -2299,15 +2298,15 @@ $("start").onclick=async()=>{
       clearInterval(intv);
 
       gameOver=false;
-      score=0;
-      hp=3;
+      // score=0;
+      // hp=3;
 
-      $("score").textContent=0;
-      $("hp").textContent=3;
+      // $("score").textContent=0;
+      // $("hp").textContent=3;
       $("status").textContent="LOADING...";
 
       applyBackground();
-      refreshWR();
+      // refreshWR();
       await loadSheet();
       saveDailyRangeSnapshot();
       buildQueue();
