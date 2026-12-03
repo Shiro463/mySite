@@ -1153,7 +1153,7 @@ function fsrsReview(stat, rating){
   stat.stability=s;
   stat.difficulty=d;
   stat.reps++;
-  stat.lastRevie = now.toISOString();
+  stat.lastReview = now.toISOString();
 
   const due = new Date(now);
   due.setDate( due.getDate() + interval );
@@ -2535,7 +2535,7 @@ function drawDailyRangeChart(
   const W = 630;
   const H = 200;
 
-  const maxValue = Math.max( 1, rows.flatMap(r => r.values) );
+  const maxValue = Math.max(1, rows.flatMap(r => r.values));
 
   const step = Math.max(1, Math.ceil(maxValue / 5));
   const maxY = step * 5;
